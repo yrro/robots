@@ -6,3 +6,4 @@ ConditionPathExists=/srv/node-exporter
 Type=exec
 ExecStart=/usr/local/sbin/ipa-healthcheck-prometheus
 Environment=IPA_HEALTHCHECK_PROMETHEUS_OUTPUT_DIR=/srv/node-exporter
+RuntimeMaxSec=30m
