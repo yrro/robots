@@ -1,9 +1,9 @@
+---
 ansible-navigator:
   execution-environment:
     enabled: false
   logging:
-    file:
-      .ansible/navigator/ansible-navigator.log
+    file: .ansible/navigator/ansible-navigator.log
   playbook-artifact:
     enable: false
-    save-as: "{playbook_dir}/.ansible/navigator/{playbook_name}-artifact-{ts_utc}.json"
+    save-as: '{playbook_dir}/.ansible/navigator/{playbook_name}-artifact-{time_stamp}.json'
