@@ -1,5 +1,6 @@
 - import_tasks: packages.yml
 - import_tasks: replica-status.yml
+- import_tasks: cert-prune.yml
 - import_tasks: certmonger.yml
 - import_tasks: firewalld.yml
 - import_tasks: replica-install.yml
