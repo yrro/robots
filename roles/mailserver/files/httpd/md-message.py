@@ -98,10 +98,10 @@ def drive(event, domain):
                 new_rsa_privkey_file = md_domains_dir / domain / "privkey.pem"
                 new_rsa_pubcert_file = md_domains_dir / domain / "pubcert.pem"
                 new_ecdsa_privkey_file = (
-                    md_domains_dir / domain / "privkey.secp256r1.pem"
+                    md_domains_dir / domain / "privkey.secp384r1.pem"
                 )
                 new_ecdsa_pubcert_file = (
-                    md_domains_dir / domain / "pubcert.secp256r1.pem"
+                    md_domains_dir / domain / "pubcert.secp384r1.pem"
                 )
 
                 # shutil.copy preserves file mode
