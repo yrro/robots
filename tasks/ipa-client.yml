@@ -193,5 +193,5 @@
     owner: root
     group: root
 
-# TODO: dyndns pam_gssapi smartcard?
+# TODO: dyndns pam_gssapi smartcard? firefox-trusted-parent-domain
 ...
