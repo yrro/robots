@@ -79,7 +79,7 @@
       state: hard
       src: /usr/local/libexec/linux-x86_64/dmarc-report-viewer
       dest: /usr/local/libexec/dmarc-report-viewer
-    notify: 'mailserver : retart dmarc-report-viewer'
+    notify: 'mailserver : restart dmarc-report-viewer'
 
 - name: Remove empty directory
   file:
@@ -127,7 +127,7 @@
     group: root
   notify:
   - 'mailserver : systemctl daemon-reload'
-  - 'mailserver : retart dmarc-report-viewer'
+  - 'mailserver : restart dmarc-report-viewer'
 
 - meta: flush_handlers
 
