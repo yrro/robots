@@ -53,7 +53,7 @@ postfix_services:
       smtpd_tls_security_level: encrypt
       smtpd_tls_mandatory_protocols: '>=TLSv1.2'
       smtpd_tls_mandatory_ciphers: high
-      tls_high_cipherlist: '{{ cipher_list }}'
+      tls_high_cipherlist: '{{ cipher_list | join(":") }}'
 
 postfix_config:
   inet_interfaces: all
@@ -130,7 +130,13 @@ postfix_config:
   #smtpd_recipient_limit = 1  # required for per-user statistics to work when rspamd is called as a milter?
   message_size_limit: '{{ 51 * 2**20 }}'
 
-cipher_list: PROFILE=SYSTEM:!kRSA:!SHA1:!SHA256:!SHA384:!AESCCM
+# openssl-ciphers(1) documents these
+# Run 'openssl ciphers -s -stdname PROFILE=SYSTEM:...' to see the effects
+cipher_list:
+- PROFILE=SYSTEM  # start with active crypto policy
+- '!kRSA'  # Kx=RSA: static RSA key exchange (no forward secrecy)
+- '!SHA1'  # MAC=SHA1 (CBC + HMAC-SHA1)
+- '!SHA256'  # MAC=SHA256 (non-AEAD CBC + HMAC-SHA256)
 
 dmarc_report_viewer_imap_password: !vault |
           $ANSIBLE_VAULT;1.2;AES256;robots-ansible
