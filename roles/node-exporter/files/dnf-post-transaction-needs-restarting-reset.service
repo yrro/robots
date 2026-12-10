@@ -1,0 +1,10 @@
+[Unit]
+Description=Reset 'restart required' state on at boot
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/dnf-post-transaction-needs-restarting reset
+Restart=no
+
+[Install]
+WantedBy=multi-user.target

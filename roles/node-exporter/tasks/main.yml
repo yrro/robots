@@ -41,4 +41,7 @@
     offline: true
     state: '{{ ("ipaservers_public" in group_names) | ternary("disabled", "enabled") }}'
   when: node_exporter_firewalld_zone is defined
+
+- import_tasks: dnf-needs-restarting.yml
+  tags: dnf-needs-restarting
 ...

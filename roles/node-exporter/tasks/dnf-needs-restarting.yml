@@ -1,0 +1,43 @@
+- name: install post-transaction-actions DNF plugin
+  package:
+    name:
+    - python3-dnf-plugin-post-transaction-actions
+    - python3-prometheus_client
+    state: present
+  tags: slow
+
+- name: install dnf-needs-restarting invocation script
+  copy:
+    src: dnf-post-transaction-needs-restarting.py
+    dest: /usr/local/libexec/dnf-post-transaction-needs-restarting
+    mode: 0755
+    owner: root
+    group: root
+
+- name: configure post-transaction-actions for dnf-needs-restarting
+  copy:
+    content: |
+      *:any:/usr/local/libexec/dnf-post-transaction-needs-restarting schedule
+    dest: /etc/dnf/plugins/post-transaction-actions.d/needs-restarting.action
+    mode: 0644
+    owner: root
+    group: root
+
+- name: create dnf-post-transaction-needs-restarting-reset systemd service
+  copy:
+    src: dnf-post-transaction-needs-restarting-reset.service
+    dest: /etc/systemd/system
+    mode: 0644
+    owner: root
+    group: root
+  register: _dnf_post_transaction_needs_restarting_reset_service
+
+- name: reload systemd
+  systemd:
+    daemon_reload: true
+  when: _dnf_post_transaction_needs_restarting_reset_service.changed
+
+- name: enable dnf-post-transaction-needs-restarting-reset systemd service
+  systemd_service:
+    name: dnf-post-transaction-needs-restarting-reset.service
+    enabled: true
