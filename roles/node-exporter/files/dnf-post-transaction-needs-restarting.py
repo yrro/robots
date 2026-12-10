@@ -107,8 +107,9 @@ def write_metrics():
 def write_motd():
     motd = Path("/run/motd.d") / BASE_UNIT_NAME
     with motd.open(mode="w") as f:
-        f.write(message)
-        f.write("\n")
+        if message:
+            f.write(message)
+            f.write("\n")
 
 
 if __name__ == "__main__":
