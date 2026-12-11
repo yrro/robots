@@ -40,13 +40,18 @@ def main(argv):
 
 def schedule():
     # Ignore return code: if we can't stop an existing timer, the subsequent invocation of systemd-run will fail
-    subprocess.run(["systemctl", "-q", "stop", BASE_UNIT_NAME + ".timer"], check=False)
+    subprocess.run(
+        ["systemctl", "stop", BASE_UNIT_NAME + ".timer"],
+        stderr=subprocess.DEVNULL,
+        check=False,
+    )
 
     argv = [__file__, "trigger"]
     # collect: automatically unload the transient service unit on completion or cancellation
     subprocess.run(
         [
             "systemd-run",
+            "--quiet",
             "--collect",
             "--property=Type=exec",
             f"--unit={BASE_UNIT_NAME}",
