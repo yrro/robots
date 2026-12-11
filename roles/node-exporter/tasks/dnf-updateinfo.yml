@@ -1,0 +1,53 @@
+- name: install dnf-updateinfo script
+  copy:
+    src: node-dnf-updateinfo.py
+    dest: /usr/local/libexec/node-dnf-updateinfo
+    mode: 0755
+    owner: root
+    group: root
+
+- name: configure post-transaction-actions for node-dnf-updateinfo
+  copy:
+    content: |
+      *:any:/usr/local/libexec/node-dnf-updateinfo reset
+    dest: /etc/dnf/plugins/post-transaction-actions.d/updateinfo.action
+    mode: 0644
+    owner: root
+    group: root
+
+- name: install node-dnf-updateinfo service
+  copy:
+    content: |
+      [Service]
+      Type=exec
+      ExecStart=/usr/local/libexec/node-dnf-updateinfo trigger
+    dest: /etc/systemd/system/node-dnf-updateinfo.service
+    mode: 0644
+    owner: root
+    group: root
+  register: _node_exporter_dnf_updateinfo_service
+
+- name: install node-dnf-updateinfo timer
+  copy:
+    content: |
+      [Timer]
+      OnCalendar=*:0/20
+
+      [Install]
+      WantedBy=timers.target
+    dest: /etc/systemd/system/node-dnf-updateinfo.timer
+    mode: 0644
+    owner: root
+    group: root
+  register: _node_exporter_dnf_updateinfo_timer
+
+- name: reload systemd
+  systemd:
+    daemon_reload: true
+  when: _node_exporter_dnf_updateinfo_service.changed or _node_exporter_dnf_updateinfo_timer.changed
+
+- name: enable & start node-dnf-updateinfo timer
+  systemd_service:
+    name: node-dnf-updateinfo.timer
+    state: started
+    enabled: true

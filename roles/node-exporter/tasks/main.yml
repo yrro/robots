@@ -52,4 +52,7 @@
 
 - import_tasks: dnf-needs-restarting.yml
   tags: node-dnf-needs-restarting
+
+- import_tasks: dnf-updateinfo.yml
+  tags: node-dnf-updateinfo
 ...
