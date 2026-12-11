@@ -42,6 +42,14 @@
     state: '{{ ("ipaservers_public" in group_names) | ternary("disabled", "enabled") }}'
   when: node_exporter_firewalld_zone is defined
 
+- name: install packages required for DNF metrics
+  package:
+    name:
+    - python3-dnf-plugin-post-transaction-actions
+    - python3-prometheus_client
+    state: present
+  tags: slow
+
 - import_tasks: dnf-needs-restarting.yml
-  tags: dnf-needs-restarting
+  tags: node-dnf-needs-restarting
 ...
