@@ -1,0 +1,8 @@
+- name: install ipa-cert-prune script
+  copy:
+    src: ipa-cert-prune.py
+    dest: /usr/local/libexec/ipa-cert-prune
+    mode: 0755
+    owner: root
+    group: root
+...
