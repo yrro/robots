@@ -6,15 +6,6 @@
     owner: root
     group: root
 
-- name: configure post-transaction-actions for node-dnf-updateinfo
-  copy:
-    content: |
-      *:any:/usr/local/libexec/node-dnf-updateinfo reset
-    dest: /etc/dnf/plugins/post-transaction-actions.d/updateinfo.action
-    mode: 0644
-    owner: root
-    group: root
-
 - name: install node-dnf-updateinfo service
   copy:
     content: |

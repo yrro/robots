@@ -1,7 +1,6 @@
 #!/usr/bin/python
 
 import logging
-import os
 from pathlib import Path
 import sys
 
@@ -45,9 +44,7 @@ def main(argv):
     logging.basicConfig()
 
     action = argv.pop(0)
-    if action == "reset":
-        rc = reset()
-    elif action == "trigger":
+    if action == "trigger":
         rc = trigger()
     else:
         raise ValueError(f"Invalid action: {action!r}")
@@ -55,24 +52,15 @@ def main(argv):
     return rc
 
 
-def reset():
-    if metrics_output_file.exists():
-        os.utime(metrics_output_file, (0, 0))
-    return 0
-
-
 def trigger():
     with dnf.Base() as base:
-        base.read_all_repos()
-
-        # rely on dnf-makecache.timer (or another mechanism) to actually update the cache
-        if not metrics_outdated(base):
-            return 0
-
         if hasattr(base, "fill_sack_with_repos_from_cache"):
-            # will raise if cache not available.
+            base.read_all_repos()
             base.fill_sack_with_repos_from_cache()
         else:
+            # not sure cacheonly actaully does anything
+            base.conf.cacheonly = True
+            base.read_all_repos()
             base.fill_sack()
 
         q = base.sack.query().installed().latest(1)
@@ -92,19 +80,6 @@ def trigger():
         return write()
 
     return 0
-
-
-def metrics_outdated(base):
-    try:
-        metrics_output_mtime = metrics_output_file.stat().st_mtime
-    except FileNotFoundError:
-        return True
-
-    for repo in base.repos.values():
-        if repo_updateinfo := repo.get_metadata_path("updateinfo"):
-            if metrics_output_mtime < Path(repo_updateinfo).stat().st_mtime:
-                return True
-    return False
 
 
 def write():
